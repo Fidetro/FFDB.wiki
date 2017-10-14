@@ -50,7 +50,6 @@ for (FFStore *store in storeArray) {
 [store updateObjectSetColumns:@[@"memberCount",@"address"]];
 ```
 4. 查  
-前面也已经演示了怎么查询了
 ```
 [FFStore selectFromClassAllObject];//返回表中所有的对象
 [FFStore selectFromClassPredicateWithFormat:@""];//条件查询
