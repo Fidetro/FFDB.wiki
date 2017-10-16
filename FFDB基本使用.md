@@ -33,7 +33,9 @@ for (FFStore *store in storeArray) {
 }
 ```
 或者使用`FFDBManager`里的`+ (BOOL)deleteFromClass:(Class)dbClass SQLStatementWithFormat:(NSString *)format;`
-`[FFDBManager deleteFromClass:[FFStore class] SQLStatementWithFormat:@"where name = ''"]`
+```
+[FFDBManager deleteFromClass:[FFStore class] SQLStatementWithFormat:@"where name = ''"]
+```
 3. 改  
 之前插入的商店A的店铺别的信息都没有填，这时候要更新的信息，需要先查出这部分数据，再调用`updateObject`方法
 ```
