@@ -39,7 +39,7 @@ FFDB是通过runtime获取类的属性，根据类的属性名设置表的字段
  return @{@"desc":@"description"};
  }
 ```
-同理表名也是根据类名实现，同时会在类名前面加上FID,想要去掉这个前缀可以在`FFDataBaseModel+Custom.m`中找到`kDatabaseHeadname`这个常量，修改即可，如果需要自定义表名，可以通过重写子类`+ (NSString *)tableName;`的方法实现
+同理表名也是根据类名设置，同时会在类名前面加上FID,想要去掉这个前缀可以在`FFDataBaseModel+Custom.m`中找到`kDatabaseHeadname`这个常量，修改即可，如果需要自定义表名，可以通过重写子类`+ (NSString *)tableName;`的方法实现
 ```
 + (NSString *)tableName
 {
