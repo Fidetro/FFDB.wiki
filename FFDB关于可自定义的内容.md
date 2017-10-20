@@ -12,7 +12,7 @@
 @property(nonatomic,copy) NSString *nickname;
 @end
 ```
-很多情况下，ORM模型会直接拿到去处理逻辑，但是有可能需要增加额外的属性，但是不需要存储到数据库中，这时候就需要在对应的ORM模型类中重写`+ (NSArray *)memoryPropertys`方法
+很多情况下，ORM模型会直接拿到去处理逻辑，但是有可能需要增加额外的属性，但是不需要存储到数据库中，这时候就需要在对应的ORM模型类中重写`+ (NSArray *)memoryPropertys;`方法
 ```
 @implementation FFStore
  + (NSArray *)memoryPropertys
@@ -22,29 +22,27 @@
 @end
 
 ```
-FFDB所有的字段属性都是默认`TEXT`,如果你有需要修改字段
+FFDB所有的字段属性都是默认`TEXT`,如果你有需要修改字段情况，也是可以通过重写子类的` + (NSDictionary *)columnsType;`方法来实现
 ```
-
-
-/**
- If you want custom columnType you need overwirte in subclass ,like:
+@implementation FFStore
  + (NSDictionary *)columnsType
  {
-    return @{@"property":@"columnType"};
+    return @{@"memberCount":@"Integer"};
  }
- */
-+ (NSDictionary *)columnsType;
+@end
+```
 
-/**
- If you want custom column you need overwirte in subclass ,like:
- 
+FFDB是通过runtime获取类的属性，根据类的属性名设置表的字段名字的，如果需要自定义字段名字，可以通过重写子类`+ (NSDictionary *)customColumns;`的方法实现
+```
  + (NSDictionary *)customColumns
  {
- return @{@"d":@"dog"};
+ return @{@"desc":@"description"};
  }
- */
-+ (NSDictionary *)customColumns;
-
-
-+ (NSString *)tableName;
+```
+同理表名也是根据类名实现，同时会在类名前面加上FID,想要去掉这个前缀可以在`FFDataBaseModel+Custom.m`中找到`kDatabaseHeadname`这个常量，修改即可，如果需要自定义表名，可以通过重写子类`+ (NSString *)tableName;`的方法实现
+```
++ (NSString *)tableName
+{
+  return "Store";
+}
 ```
